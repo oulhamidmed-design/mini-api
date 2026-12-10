@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from app.erreurs import erreur_400
+from app.erreurs import erreur_400, reponse
 from app.outils import texte as outils_texte
 
 router = APIRouter()
@@ -9,7 +9,9 @@ router = APIRouter()
 @router.get("/palindrome/{texte}")
 def route_palindrome(texte: str):
     try:
-        return {"texte": texte, "palindrome": outils_texte.est_palindrome(texte)}
+        return reponse(
+            {"texte": texte, "palindrome": outils_texte.est_palindrome(texte)}
+        )
     except ValueError as e:
         raise erreur_400(str(e)) from e
 
@@ -17,7 +19,7 @@ def route_palindrome(texte: str):
 @router.get("/voyelles/{texte}")
 def route_voyelles(texte: str):
     try:
-        return {"texte": texte, "voyelles": outils_texte.compter_voyelles(texte)}
+        return reponse({"texte": texte, "voyelles": outils_texte.compter_voyelles(texte)})
     except ValueError as e:
         raise erreur_400(str(e)) from e
 
@@ -25,6 +27,6 @@ def route_voyelles(texte: str):
 @router.get("/inverser/{texte}")
 def route_inverser(texte: str):
     try:
-        return {"texte": texte, "resultat": outils_texte.inverser(texte)}
+        return reponse({"texte": texte, "resultat": outils_texte.inverser(texte)})
     except ValueError as e:
         raise erreur_400(str(e)) from e

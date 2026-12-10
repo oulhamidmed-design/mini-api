@@ -59,7 +59,7 @@ Exemple :
 
 ```bash
 curl http://localhost:8000/factorielle/5
-# {"n":5,"resultat":120}
+# {"resultat":{"n":5,"resultat":120},"erreur":null,"version":"1.1.0"}
 ```
 
 Une entrée invalide renvoie une erreur **400** avec un message :
@@ -67,7 +67,7 @@ Une entrée invalide renvoie une erreur **400** avec un message :
 ```bash
 curl -i http://localhost:8000/factorielle/-1
 # HTTP/1.1 400 Bad Request
-# {"detail":"n doit être positif"}
+# {"resultat":null,"erreur":"n doit être positif","version":"1.1.0"}
 ```
 
 Notes : les taux de `/euros` sont fixes et indicatifs (USD, GBP, JPY, CHF). Le mot de passe est envoyé dans le corps JSON d'une requête `POST`, jamais dans l'URL (une URL finit dans les logs et l'historique).
@@ -78,8 +78,18 @@ Exemple de requête POST :
 curl -X POST http://localhost:8000/mot-de-passe \
   -H "Content-Type: application/json" \
   -d '{"mdp": "Motdepasse1!"}'
-# {"robuste":true}
+# {"resultat":{"robuste":true},"erreur":null,"version":"1.1.0"}
 ```
+
+## Format de réponse
+
+Toutes les routes, erreurs comprises, renvoient le même format :
+
+```json
+{"resultat": ..., "erreur": null, "version": "1.1.0"}
+```
+
+En cas d'erreur, `resultat` vaut `null` et `erreur` contient le message. Le code HTTP reste le bon (200, 400, 404...).
 
 ## Tests
 
