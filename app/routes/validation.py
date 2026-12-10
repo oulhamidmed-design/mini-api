@@ -35,3 +35,13 @@ def route_code_postal(cp: str):
         return reponse({"code_postal": cp, "valide": outils_validation.code_postal(cp)})
     except ValueError as e:
         raise erreur_400(str(e)) from e
+
+
+@router.get("/telephone/{numero}")
+def route_telephone(numero: str):
+    try:
+        return reponse(
+            {"telephone": numero, "valide": outils_validation.telephone_valide(numero)}
+        )
+    except ValueError as e:
+        raise erreur_400(str(e)) from e

@@ -30,3 +30,11 @@ def route_inverser(texte: str):
         return reponse({"texte": texte, "resultat": outils_texte.inverser(texte)})
     except ValueError as e:
         raise erreur_400(str(e)) from e
+
+
+@router.get("/mots/{texte}")
+def route_mots(texte: str):
+    try:
+        return reponse({"texte": texte, "mots": outils_texte.compter_mots(texte)})
+    except ValueError as e:
+        raise erreur_400(str(e)) from e

@@ -28,3 +28,11 @@ def route_pgcd(a: int, b: int):
         return reponse({"a": a, "b": b, "resultat": outils_math.pgcd(a, b)})
     except ValueError as e:
         raise erreur_400(str(e)) from e
+
+
+@router.get("/fibonacci/{n}")
+def route_fibonacci(n: int):
+    try:
+        return reponse({"n": n, "resultat": outils_math.fibonacci(n)})
+    except ValueError as e:
+        raise erreur_400(str(e)) from e

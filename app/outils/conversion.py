@@ -39,3 +39,13 @@ def euros_devise(montant: float, devise: str) -> float:
         choix = ", ".join(TAUX_EURO)
         raise ValueError(f"devise inconnue : {devise} (choix possibles : {choix})")
     return round(montant * TAUX_EURO[code], 2)
+
+
+LIVRES_PAR_KG = 2.20462
+
+
+def kg_livres(kg: float) -> float:
+    """Convertit des kilogrammes en livres (arrondi à 4 décimales)."""
+    if not isfinite(kg) or kg < 0:
+        raise ValueError("la masse doit être un nombre positif")
+    return round(kg * LIVRES_PAR_KG, 4)

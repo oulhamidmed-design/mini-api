@@ -46,3 +46,21 @@ def pgcd(a: int, b: int) -> int:
     while b:
         a, b = b, a % b
     return a
+
+
+LIMITE_FIBONACCI = 1000
+
+
+def fibonacci(n: int) -> int:
+    """Renvoie le n-ième terme de la suite de Fibonacci (F0 = 0, F1 = 1).
+
+    Lève ValueError si n est négatif ou supérieur à 1000.
+    """
+    if n < 0:
+        raise ValueError("n doit être positif")
+    if n > LIMITE_FIBONACCI:
+        raise ValueError(f"n doit être inférieur ou égal à {LIMITE_FIBONACCI}")
+    a, b = 0, 1
+    for _ in range(n):
+        a, b = b, a + b
+    return a

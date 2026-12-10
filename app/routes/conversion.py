@@ -32,3 +32,11 @@ def route_euros(montant: float, devise: str):
         )
     except ValueError as e:
         raise erreur_400(str(e)) from e
+
+
+@router.get("/kg-livres/{kg}")
+def route_kg_livres(kg: float):
+    try:
+        return reponse({"kg": kg, "livres": outils_conversion.kg_livres(kg)})
+    except ValueError as e:
+        raise erreur_400(str(e)) from e

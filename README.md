@@ -45,15 +45,19 @@ docker run -p 8000:8000 ghcr.io/oulhamidmed-design/mini-api:v1.0.0
 | math | `GET /factorielle/{n}` | `/factorielle/5` |
 | math | `GET /premier/{n}` | `/premier/7` |
 | math | `GET /pgcd/{a}/{b}` | `/pgcd/12/18` |
+| math | `GET /fibonacci/{n}` | `/fibonacci/10` |
 | texte | `GET /palindrome/{texte}` | `/palindrome/Radar` |
 | texte | `GET /voyelles/{texte}` | `/voyelles/Bonjour` |
 | texte | `GET /inverser/{texte}` | `/inverser/abc` |
+| texte | `GET /mots/{texte}` | `/mots/un%20deux%20trois` |
 | conversion | `GET /celsius/{valeur}` | `/celsius/100` |
 | conversion | `GET /km-miles/{km}` | `/km-miles/10` |
 | conversion | `GET /euros/{montant}/{devise}` | `/euros/100/USD` |
+| conversion | `GET /kg-livres/{kg}` | `/kg-livres/10` |
 | validation | `GET /email/{email}` | `/email/lea@mail.fr` |
 | validation | `POST /mot-de-passe` | corps JSON `{"mdp": "Motdepasse1!"}` |
 | validation | `GET /code-postal/{cp}` | `/code-postal/75001` |
+| validation | `GET /telephone/{numero}` | `/telephone/0612345678` |
 
 Exemple :
 
