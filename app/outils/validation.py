@@ -43,3 +43,16 @@ def code_postal(cp: str) -> bool:
     """
     _verifier(cp)
     return REGEX_CODE_POSTAL.fullmatch(cp) is not None
+
+
+REGEX_TELEPHONE = re.compile(r"0[1-9]([ .-]?[0-9]{2}){4}")
+
+
+def telephone_valide(numero: str) -> bool:
+    """Indique si numero est un numéro de téléphone français plausible.
+
+    Format : 10 chiffres commençant par 0 puis 1 à 9, séparateurs
+    (espace, point ou tiret) autorisés entre les paires de chiffres.
+    """
+    _verifier(numero)
+    return REGEX_TELEPHONE.fullmatch(numero) is not None
