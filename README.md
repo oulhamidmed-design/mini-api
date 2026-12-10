@@ -52,7 +52,7 @@ docker run -p 8000:8000 ghcr.io/oulhamidmed-design/mini-api:v1.0.0
 | conversion | `GET /km-miles/{km}` | `/km-miles/10` |
 | conversion | `GET /euros/{montant}/{devise}` | `/euros/100/USD` |
 | validation | `GET /email/{email}` | `/email/lea@mail.fr` |
-| validation | `GET /mot-de-passe/{mdp}` | `/mot-de-passe/Motdepasse1!` |
+| validation | `POST /mot-de-passe` | corps JSON `{"mdp": "Motdepasse1!"}` |
 | validation | `GET /code-postal/{cp}` | `/code-postal/75001` |
 
 Exemple :
@@ -70,7 +70,16 @@ curl -i http://localhost:8000/factorielle/-1
 # {"detail":"n doit être positif"}
 ```
 
-Notes : les taux de `/euros` sont fixes et indicatifs (USD, GBP, JPY, CHF). Un mot de passe ne doit jamais être envoyé dans une URL en vrai projet : la route `/mot-de-passe` sert uniquement d'exercice.
+Notes : les taux de `/euros` sont fixes et indicatifs (USD, GBP, JPY, CHF). Le mot de passe est envoyé dans le corps JSON d'une requête `POST`, jamais dans l'URL (une URL finit dans les logs et l'historique).
+
+Exemple de requête POST :
+
+```bash
+curl -X POST http://localhost:8000/mot-de-passe \
+  -H "Content-Type: application/json" \
+  -d '{"mdp": "Motdepasse1!"}'
+# {"robuste":true}
+```
 
 ## Tests
 

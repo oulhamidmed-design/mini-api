@@ -1,4 +1,5 @@
 from fastapi import APIRouter
+from pydantic import BaseModel
 
 from app.erreurs import erreur_400
 from app.outils import validation as outils_validation
@@ -14,11 +15,16 @@ def route_email(email: str):
         raise erreur_400(str(e)) from e
 
 
-@router.get("/mot-de-passe/{mdp}")
-def route_mdp(mdp: str):
-    # Le mot de passe n'est volontairement pas renvoyé dans la réponse.
+class CorpsMotDePasse(BaseModel):
+    mdp: str
+
+
+@router.post("/mot-de-passe")
+def route_mdp(corps: CorpsMotDePasse):
+    # Le mot de passe voyage dans le corps JSON (jamais dans l'URL)
+    # et n'est volontairement pas renvoyé dans la réponse.
     try:
-        return {"robuste": outils_validation.mdp_robuste(mdp)}
+        return {"robuste": outils_validation.mdp_robuste(corps.mdp)}
     except ValueError as e:
         raise erreur_400(str(e)) from e
 
