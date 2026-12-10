@@ -42,3 +42,9 @@ def inverser(texte: str) -> str:
     """Renvoie le texte à l'envers."""
     _verifier(texte)
     return texte[::-1]
+
+
+def compter_mots(texte: str) -> int:
+    """Compte les mots du texte (séparés par des espaces)."""
+    _verifier(texte)
+    return len(texte.split())
