@@ -4,7 +4,7 @@ import pkgutil
 from fastapi import FastAPI
 
 from app import routes
-from app.erreurs import installer_gestionnaires
+from app.erreurs import installer_gestionnaires, reponse
 
 app = FastAPI(title="Mini API")
 installer_gestionnaires(app)
@@ -18,4 +18,4 @@ for module in pkgutil.iter_modules(routes.__path__):
 
 @app.get("/sante")
 def sante():
-    return {"statut": "ok"}
+    return reponse({"statut": "ok"})
