@@ -58,6 +58,7 @@ docker run -p 8000:8000 ghcr.io/oulhamidmed-design/mini-api:v1.0.0
 | validation | `POST /mot-de-passe` | corps JSON `{"mdp": "Motdepasse1!"}` |
 | validation | `GET /code-postal/{cp}` | `/code-postal/75001` |
 | validation | `GET /telephone/{numero}` | `/telephone/0612345678` |
+| lot | `POST /lot` | corps JSON `{"operation": "factorielle", "valeurs": [3, 5, -1]}` |
 
 Exemple :
 
@@ -94,6 +95,18 @@ Toutes les routes, erreurs comprises, renvoient le même format :
 ```
 
 En cas d'erreur, `resultat` vaut `null` et `erreur` contient le message. Le code HTTP reste le bon (200, 400, 404...).
+
+## Traitement par lot
+
+`POST /lot` applique une opération à une liste de valeurs en un seul appel. Une valeur invalide a son propre message d'erreur sans faire échouer les autres.
+
+```bash
+curl -X POST http://localhost:8000/lot \
+  -H "Content-Type: application/json" \
+  -d '{"operation": "factorielle", "valeurs": [3, 5, -1]}'
+```
+
+Opérations disponibles : factorielle, est_premier, fibonacci, est_palindrome, compter_voyelles, inverser, compter_mots, celsius_fahrenheit, km_miles, kg_livres, email_valide, code_postal, telephone_valide. Une opération inconnue renvoie une erreur 400.
 
 ## Tests
 
